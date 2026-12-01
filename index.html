@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Команда тренеров — тренинги под ключ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12161c; --panel:#1a2029; --line:#2b3340; --text:#e4e7ec; --muted:#9aa3b1; --accent:#c2a56b;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:17px/1.65 "PT Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:700;line-height:1.2;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;width:100%}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header .wrap{display:flex;align-items:stretch;justify-content:space-between;gap:24px;min-height:64px}
+.logo{font-family:"PT Serif",Georgia,serif;font-weight:700;text-decoration:none;font-size:18px;display:flex;align-items:center;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav a{display:flex;align-items:center;padding:0 14px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--text)}
+nav a[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent)}
+main{flex:1}
+.panel{padding:72px 0 88px}
+.panel[hidden]{display:none}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:20px;max-width:20ch}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 40px}
+.hero{padding:104px 0 96px}
+.hero h1{font-size:clamp(36px,6.4vw,66px);max-width:17ch;letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:19px;max-width:56ch;margin:28px 0 36px}
+.btn{display:inline-block;padding:14px 28px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--bg)}
+.btn.ghost{border-color:var(--line);color:var(--text);margin-left:12px}
+.btn.ghost:hover{border-color:var(--text);background:transparent;color:var(--text)}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.cell{background:var(--panel);padding:32px 28px}
+.cell h3{font-size:21px;margin-bottom:12px}
+.cell p{margin:0;color:var(--muted)}
+.cell ul{margin:14px 0 0;padding-left:18px;color:var(--muted)}
+.cell li{margin:4px 0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-left:1px solid var(--line)}
+.steps li{counter-increment:s;position:relative;padding:0 0 32px 36px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:-15px;top:-2px;width:29px;height:29px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--accent);color:var(--accent);font-size:14px;font-weight:700}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);max-width:60ch}
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:760px}
+.contacts div{background:var(--panel);padding:28px}
+.contacts span{display:block;color:var(--muted);font-size:15px;margin-bottom:6px}
+.contacts a{font-family:"PT Serif",Georgia,serif;font-size:20px;text-decoration:none;word-break:break-all}
+.contacts a:hover{color:var(--accent)}
+footer{padding:28px 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero .art{grid-column:2;grid-row:1/span 3;width:100%;height:auto}
+.ico{display:block;width:40px;height:40px;margin-bottom:18px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+  .panel{padding:48px 0 64px}.hero{padding:64px 0 64px}
+  .g3,.g2,.contacts{grid-template-columns:1fr}
+  .btn.ghost{margin:12px 0 0}
+  .hero .wrap{display:block}.hero .art{margin-top:48px;max-width:420px}
+  header .wrap{flex-direction:column;gap:0;padding-top:10px}
+  .logo{min-height:30px}
+  nav{margin:0 -24px;padding:0 10px}
+  nav a{min-height:44px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">Команда тренеров</a>
+    <nav id="tabs" aria-label="Разделы сайта">
+      <a href="#home">Главная</a>
+      <a href="#team">О команде</a>
+      <a href="#programs">Тренинги</a>
+      <a href="#games">Бизнес-игры</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="panel hero" id="home" data-tab>
+    <div class="wrap">
+      <h1>Тренинги под ключ для тех, кто продаёт и обслуживает клиентов</h1>
+      <p>Готовим сотрудников к работе с клиентами: от первого контакта до закрытия сделки и последующего сопровождения. Берём на себя весь цикл — от диагностики до закрепления результата.</p>
+      <div><a class="btn" href="#contacts">Обсудить задачу</a>
+      <a class="btn ghost" href="#programs">Направления</a></div>
+      <svg class="art" viewBox="0 0 400 320" role="img" aria-label="Иллюстрация: презентация перед группой слушателей"><rect x="40" y="20" width="320" height="180" rx="4" fill="var(--panel)" stroke="var(--line)"/><path d="M70 170V50M70 170h270" stroke="var(--muted)" stroke-width="1.5" fill="none"/><polyline points="85,150 140,125 195,132 250,88 320,58" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="320" cy="58" r="5" fill="var(--accent)"/><path d="M200 200v22M120 222h160" stroke="var(--line)" stroke-width="2" fill="none"/><g fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5"><circle cx="90" cy="262" r="15"/><path d="M60 312Q60 280 90 280Q120 280 120 312"/><circle cx="200" cy="262" r="15"/><path d="M170 312Q170 280 200 280Q230 280 230 312"/><circle cx="310" cy="262" r="15"/><path d="M280 312Q280 280 310 280Q340 280 340 312"/></g></svg>
+    </div>
+  </section>
+
+  <section class="panel" id="team" data-tab hidden>
+    <div class="wrap">
+      <h2>О команде</h2>
+      <p class="lead">Опытная команда тренеров построит и проведёт вам обучение под ключ. Опыт написания и проведения тренингов по продажам — более 10 лет: работаем и с большими компаниями, и с малыми командами.</p>
+      <div class="grid g3">
+        <div class="cell"><h3>Практика вместо лекций</h3><p>Большая часть времени на тренинге отдана упражнениям, разбору реальных диалогов и отработке навыков.</p></div>
+        <div class="cell"><h3>Под вашу компанию</h3><p>Программу собираем под ваш продукт, клиентов и стандарты, а не берём типовой курс.</p></div>
+        <div class="cell"><h3>Один подрядчик на весь цикл</h3><p>Подготовка, проведение, материалы и поддержка после обучения — в одних руках.</p></div>
+      </div>
+      <h3 style="font-size:26px;margin:56px 0 20px">В арсенале</h3>
+      <div class="grid g3">
+        <div class="cell"><h3>Курсы для СДО</h3><p>Электронные курсы для системы дистанционного обучения вашей компании.</p></div>
+        <div class="cell"><h3>Бизнес-игра по продажам</h3><p>Игровой формат, в котором команда отрабатывает навыки продаж на практике.</p></div>
+        <div class="cell"><h3>Тренинги по сервису</h3><p>Обучение стандартам обслуживания и работе с клиентами.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="programs" data-tab hidden>
+    <div class="wrap">
+      <h2>Направления тренингов</h2>
+      <p class="lead">Три основных направления. Каждое можно взять отдельно или собрать в единую программу.</p>
+      <div class="grid g3">
+        <div class="cell">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V9M16 16v-7"/></svg><h3>Продажи</h3>
+          <p>Для менеджеров по продажам и руководителей отделов.</p>
+          <ul><li>Выявление потребностей</li><li>Презентация и аргументация</li><li>Работа с возражениями</li><li>Завершение сделки</li></ul>
+        </div>
+        <div class="cell">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><h3>Сервис</h3>
+          <p>Для сотрудников, от которых зависит впечатление клиента о компании.</p>
+          <ul><li>Стандарты сервиса</li><li>Работа с жалобами</li><li>Клиентский опыт</li><li>Удержание клиентов</li></ul>
+        </div>
+        <div class="cell">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H5a1 1 0 01-1-1zM20 14h-3v5h2a1 1 0 001-1zM17 19c0 1.5-2 2-5 2"/></svg><h3>Обслуживание</h3>
+          <p>Для клиентских центров, офисов обслуживания и контактных линий.</p>
+          <ul><li>Эффективная коммуникация</li><li>Общение в сложных ситуациях</li><li>Скрипты и речевые модули</li><li>Стрессоустойчивость</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="games" data-tab hidden>
+    <div class="wrap">
+      <h2>Бизнес-игры по продажам</h2>
+      <p class="lead">В ассортименте есть готовые бизнес-игры. Участники проживают рабочие ситуации в безопасном формате, ошибаются без потерь для компании и сразу видят результат своих решений.</p>
+      <div class="grid g2">
+        <div class="cell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/></svg><h3>Командные игры</h3><p>Отделы соревнуются в выстраивании продаж. Развивают взаимодействие, планирование и умение принимать решения вместе.</p></div>
+        <div class="cell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v7H8l-3 3v-3H3zM10 15h4l3 3v-3h4V9h-4"/></svg><h3>Ролевые симуляции</h3><p>Сотрудники отрабатывают переговоры, встречи и звонки на сценариях, близких к вашей реальности.</p></div>
+        <div class="cell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg><h3>Игры на воронку продаж</h3><p>Участники проходят путь клиента от лида до сделки и находят, где теряются деньги.</p></div>
+        <div class="cell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><h3>Адаптация под заказчика</h3><p>Сценарий, роли и условия игры настраиваем под ваш продукт и отрасль.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="process" data-tab hidden>
+    <div class="wrap">
+      <h2>Как мы работаем</h2>
+      <p class="lead">«Под ключ» означает, что вам не нужно координировать подрядчиков и готовить материалы самостоятельно.</p>
+      <ol class="steps">
+        <li><h3>Диагностика</h3><p>Изучаем задачу, процессы и текущий уровень сотрудников, фиксируем цели обучения.</p></li>
+        <li><h3>Разработка программы</h3><p>Готовим сценарий, презентацию, раздаточные материалы и упражнения под вашу компанию.</p></li>
+        <li><h3>Проведение</h3><p>Проводим тренинг или бизнес-игру очно или онлайн, в удобном для вас формате.</p></li>
+        <li><h3>Закрепление</h3><p>Передаём чек-листы и рекомендации, оцениваем результат и при необходимости дорабатываем программу.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="contacts" data-tab hidden>
+    <div class="wrap">
+      <h2>Контакты</h2>
+      <p class="lead">Напишите или позвоните — обсудим вашу задачу и предложим формат обучения.</p>
+      <div class="contacts">
+        <div><span>Электронная почта</span><a href="mailto:zakhar.ssokolovskiy@list.ru">zakhar.ssokolovskiy@list.ru</a></div>
+        <div><span>Телефон</span><a href="tel:+77771134441">+7 777 113 44 41</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Команда тренеров. Тренинги и бизнес-игры под ключ.</div>
+</footer>
+
+<script>
+(function(){
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
+  var ids = panels.map(function(p){return p.id;});
+  function show(){
+    var id = (location.hash || '').replace('#','');
+    if (ids.indexOf(id) === -1) id = 'home';
+    panels.forEach(function(p){ p.hidden = p.id !== id; });
+    links.forEach(function(a){
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
